@@ -62,4 +62,6 @@ from PIL.ExifTags import IFD
 ex = Image.Exif(); ex[0x010F] = 'Fictional Camera Co'; ex[0x0110] = 'FC-100'; ex[0x0132] = '2026:10:12 14:32:10'
 g = ex.get_ifd(IFD.GPSInfo); g.update({1: 'N', 2: (37.0, 33.0, 58.0), 3: 'E', 4: (126.0, 58.0, 41.0)}); ex[0x8825] = g
 im.resize((2016, 1512)).save(D + '/trip-photo.jpg', quality=92, exif=ex)
+# same photo as PNG (image-convert: PNG → JPG)
+im.resize((2016, 1512)).save(D + '/trip-photo.png')
 print(sorted(os.listdir(D)))

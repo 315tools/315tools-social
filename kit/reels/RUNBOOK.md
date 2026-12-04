@@ -25,9 +25,10 @@
 | `kit/reels/rec/make_reel.sh` | 위 3개를 순서대로 실행 (한 편 만들기) |
 | `kit/reels/rec/serve.py` | 사이트 저장소의 각 사이트를 로컬 포트로 띄움 |
 | `kit/reels/rec/probe.js`, `probe_tab.js` | 새 시나리오용 버튼·입력칸 선택자 찾기 |
-| `kit/reels/rec/sheet.sh` | 영상 10장 미리보기(검사용) |
+| `kit/reels/rec/sheet.sh`, `bigsheet.sh` | 영상 10장 미리보기(검사용). bigsheet = 2줄×5장, 더 크게 |
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
-| `kit/reels/scn/*.json` | 검증된 시나리오 49편 (1~7주차) |
+| `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
+| `kit/reels/scn/*.json` | 검증된 시나리오 56편 (1~8주차) |
 
 ## 만드는 순서
 
@@ -93,6 +94,9 @@
 
   - text 도구(2026-11-26): 탭은 바깥 페이지의 `a.tab#tab-count` … `#tab-compare`, 도구는 밀폐 프레임 `#tool-frame` 안. 프레임 안 선택자: 글 상자 `#txt`, 예시 넣기 `#b-sample`, 글자수 `#c-chars`·`#c-nospace`, 제한 `#limit`, 대소문자 `[data-case=upper|lower|title|sentence]`, 정리 `#n-breaks` + `#n-run`, 줄 `[data-line=az|dedupe|number|shuffle]`, 찾아 바꾸기 `#r-find` `#r-with` `#r-run`, 비교 `#d-sample` `#d-run`. 탭을 누른 직후에는 프레임 높이가 바뀌므로 다음 동작 전에 잠깐 기다리기
   - game 새 탭(2026-11-26): `.tab[data-tab=team]` → `#tNames` `#tCount` `#tRun`(결과 `#tOut .team`), `.tab[data-tab=ladder]` → `#lNames` `#lResults` `#lRun`, 이름 버튼 `#lTop .lname`(누르면 약 2초 애니메이션), 모두 보기 `#lReveal`. 주소 `#team` `#ladder` 로 바로 열림
+  - (2026-12-04) paperwork: 탭을 바꾼 뒤 `frameEval` 로 `#btn-sample` 을 한 번 더 누르면 문서 번호가 그 서류 것(DN-… 등)으로 바뀜. "Shipment & terms"(`#sec-ship`)는 접혀 있어 그 안의 칸(`#f_meta_tracking` 등)은 `#sec-ship summary` 를 먼저 press 해야 point 가 맞음
+  - (2026-12-04) pdf 페이지 정리: 타일 버튼 `#o-tiles .tile:nth-child(n) button[data-a=rotr|rotl|del|left|right]`, 저장 `#organize-go`(글자가 "Save N pages"로 바뀜), 완료 `#organize-msg`. qr 읽기: `/reader/`, `#scan-file` `#scan-goes` `#scan-copy`(처음엔 사이트 예시 QR 이 들어 있음). text 비교: `#d-a` `#d-b` `#d-run` `#d-out`. calc 인플레이션: `#infl_amount` `#infl_years` `#infl_rate` `#r_infl div.rbig`
+  - 이미지 변환은 JPG→PNG 로 하면 "671% larger" 가 빨갛게 나옴 → PNG→JPG(`samples/trip-photo.png`)로 보여 주기
 
 ## 알려진 사이트 버그 (2026-10-23)
 
@@ -101,6 +105,7 @@
 
 - (2026-11-13) pdf: 도구 선택 패널에서 탭을 바꾸면 주소는 /protect/ 등으로 바뀌지만 아래 안내 글은 "How to merge PDF files"(병합) 그대로 남음. 영상엔 큰 지장 없음.
 - (2026-11-27) game 사다리타기: 폰 폭(390px 이하)에서 이름·결과 입력칸 두 개가 카드 오른쪽 테두리 밖으로 8px쯤 삐져나옴(360px 에서는 양쪽으로 더 나옴). 영상엔 큰 지장 없음.
+- (2026-12-04) text 글 비교: 한 줄만 바뀌어도 요약이 "1 lines added, 1 lines removed" 로 나옴(단수형 line 이어야 함). 영상엔 큰 지장 없음.
 - 작업 환경 메모: `pip` 과 `python3` 이 서로 다른 파이썬을 가리킬 수 있음 → `python3 -m pip install --break-system-packages ...` 로 설치. 시스템 PIL 이 깨져 있으면 `python3 -m pip install --break-system-packages --ignore-installed pillow numpy`. paperwork 는 networkidle0 가 끝나지 않아 probe_tab.js 대신 waitUntil:'load' 로 확인.
 
 ## 사용한 주제
@@ -112,7 +117,8 @@
 - **5주차** 11/14~11/20 (scn 28편 소진 → 새 시나리오 7편): pdf-protect(토) / game-number(일) / image-favicon(월) / calc-compound(화) / qr-sms(수) / paperwork-invoice(목) / pdf-to-image(금)
 - **6주차** 11/21~11/27 (새 시나리오 7편): image-crop(토) / game-world(일) / pdf-img2pdf(월) / calc-percent(화) / qr-barcode(수) / paperwork-proforma(목) / calc-savings(금)
 - **7주차** 11/28~12/4 (새 시나리오 7편, text 사이트·game 새 탭 첫 소개): text-count(토) / game-team(일) / pdf-text(월) / image-colors(화) / calc-breakeven(수) / game-ladder(목) / qr-text(금)
+- **8주차** 12/5~12/11 (새 시나리오 7편): text-case(토) / qr-scan(일) / pdf-organize(월) / image-convert(화) / calc-inflation(수) / paperwork-delivery(목) / text-compare(금)
 
 ### 아직 안 쓴 기능 (아이디어)
 
-텍스트 대소문자·정리·줄 정렬·찾아 바꾸기·비교 / QR 읽기 / PDF 양식 채우기·비교·페이지 정리 / 이미지 HEIC→JPG·배경화면·배경 제거·얼굴 흐리기·GIF·콜라주·변환(증명사진은 실제 얼굴 사진 필요 — 보류) / 계산기 실수령액·인플레이션·은퇴 / 서류 납품서·세금계산서(영수증은 버그 고쳐진 뒤) / 게임 세계 미니게임의 다른 나라·게임 / 폰트 인쇄 시트 촬영 방식·한글
+텍스트 정리·줄 정렬·찾아 바꾸기 / PDF 양식 채우기·비교 / 이미지 HEIC→JPG·배경화면·배경 제거·얼굴 흐리기·GIF·콜라주(증명사진은 실제 얼굴 사진 필요 — 보류) / 계산기 실수령액·은퇴 / 서류 세금계산서(영수증은 버그 고쳐진 뒤) / 게임 세계 미니게임의 다른 나라·게임 / 폰트 인쇄 시트 촬영 방식·한글
