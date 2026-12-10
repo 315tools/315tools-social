@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-18",
+  "type": "card",
+  "topic": "파티게임 무작위가 정말 공정한가(보안 난수)",
+  "slides": [
+    "01.jpg"
+  ],
+  "caption": "Is it really random? Yes 🎲\n\nEvery game on game.315tools.com (wheel, dice, random number, coin flip, name draw, team maker, ladder game) uses your browser's secure random generator, the same kind used to make encryption keys.\n\n• Nobody can set or rig a result in advance\n• Names you type stay on your device\n• Works offline once the page is open\n\nFair for giveaways, classrooms and game night.\n\nLink in bio 👆\n\n#giveaway #randompicker #gamenight #teachertools #partygames #freetools #315tools ",
+  "status": "ready"
+}

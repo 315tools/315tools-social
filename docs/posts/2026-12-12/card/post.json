@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "type": "card",
+  "topic": "소개/신뢰-직접 확인하는 3가지 방법(오프라인·F12·잠금 표시)",
+  "slides": [
+    "01.jpg"
+  ],
+  "caption": "Don't just trust us. Check it yourself 🔍\n\nEvery 315tools site does its work inside your browser. There is no upload server.\n\n1️⃣ Go offline: open a tool, wait for it to load, turn off Wi-Fi and data. It keeps working.\n2️⃣ Watch the network: on a computer press F12, open the Network tab and use a tool. No request carries your file.\n3️⃣ Look at the lock: the indicator at the top of a tool tests the seal each time the page opens.\n\nPDF, image, calculators, paperwork, fonts, party games, QR codes and text tools. All free, no sign-up.\n\nLink in bio 👆\n\n#privacy #onlineprivacy #datasecurity #freetools #nosignup #browsertools #315tools ",
+  "status": "ready"
+}
