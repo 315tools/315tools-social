@@ -65,3 +65,29 @@ im.resize((2016, 1512)).save(D + '/trip-photo.jpg', quality=92, exif=ex)
 # same photo as PNG (image-convert: PNG → JPG)
 im.resize((2016, 1512)).save(D + '/trip-photo.png')
 print(sorted(os.listdir(D)))
+# week 9: second version of the agreement (pdf-compare) — rent day and notice period changed
+c = canvas.Canvas(D + '/agreement-v2.pdf', pagesize=A4)
+c.setFillColorRGB(.11, .17, .29); c.rect(0, 742, 595, 100, fill=1, stroke=0)
+c.setFillColorRGB(1, 1, 1); c.setFont('Helvetica-Bold', 30); c.drawString(50, 780, 'Rental Agreement')
+c.setFillColorRGB(.2, .2, .2); c.setFont('Helvetica', 13); yy = 690
+for t in ['Between: Blue Peak Trading Co. (Owner)', 'and: J. Kim (Tenant)', '', '1. The tenant rents the studio at 12 Harbor Road for 12 months.',
+          '2. Monthly rent is due on the 5th of each month.', '3. Either party may end this agreement with 60 days notice.', '4. The deposit is returned within 14 days after move-out.']:
+    c.drawString(50, yy, t); yy -= 26
+c.setFont('Helvetica-Bold', 13); c.drawString(50, 250, 'Tenant signature'); c.line(50, 210, 300, 210); c.setFont('Helvetica', 11); c.drawString(50, 192, 'Date: 2026-10-26')
+c.showPage(); c.save()
+# week 9: three more drawn landscapes (image-collage)
+def scene(name, sky_top, sky_bot, layers, sun, seed):
+    W2, H2 = 1600, 1200; r2 = np.random.default_rng(seed)
+    yy2 = np.linspace(0, 1, H2)[:, None]; xx2 = np.linspace(0, 1, W2)[None, :]
+    a = np.stack([sky_top[i] + (sky_bot[i] - sky_top[i]) * yy2 + 0 * xx2 for i in range(3)], -1)
+    for k, (base, amp, col) in enumerate(layers):
+        ridge = base + amp * np.sin(xx2 * np.pi * (2 + k * 2) + k * 1.7 + seed) + 0.02 * np.sin(xx2 * 31 + k)
+        a[np.broadcast_to(yy2 > ridge, (H2, W2))] = col
+    a += r2.normal(0, 6, a.shape)
+    p = Image.fromarray(np.clip(a, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.6))
+    if sun: ImageDraw.Draw(p).ellipse(sun[:4], fill=sun[4])
+    p.save(f'{D}/{name}.jpg', quality=90)
+scene('photo-lake', (120, 190, 240), (220, 240, 250), [(0.5, 0.09, (60, 120, 90)), (0.62, 0.04, (40, 95, 75)), (0.72, 0.01, (70, 150, 200))], (1150, 150, 1330, 330, (255, 250, 220)), 3)
+scene('photo-desert', (250, 170, 110), (255, 225, 170), [(0.55, 0.07, (215, 140, 80)), (0.7, 0.05, (190, 105, 60)), (0.83, 0.04, (150, 75, 45))], (250, 180, 470, 400, (255, 240, 200)), 5)
+scene('photo-night', (15, 20, 55), (60, 50, 110), [(0.6, 0.1, (30, 35, 70)), (0.75, 0.06, (18, 22, 48))], (1100, 160, 1260, 320, (245, 245, 230)), 9)
+print(sorted(os.listdir(D)))

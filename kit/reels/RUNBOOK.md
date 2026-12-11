@@ -28,7 +28,8 @@
 | `kit/reels/rec/sheet.sh`, `bigsheet.sh` | 영상 10장 미리보기(검사용). bigsheet = 2줄×5장, 더 크게 |
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
 | `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
-| `kit/reels/scn/*.json` | 검증된 시나리오 56편 (1~8주차) |
+| `kit/reels/rec/try.js` | 새 도구 미리 실행해 보기: `node try.js <url> steps.json` (단계: `{m:js}` 본문 · `{t:js}` 도구 칸 · `{up:sel,files}` · `{w:ms}` · `{shot:경로,full}` · `{ctl:1}` 보이는 칸 목록) |
+| `kit/reels/scn/*.json` | 검증된 시나리오 63편 (1~9주차) |
 
 ## 만드는 순서
 
@@ -97,6 +98,12 @@
   - (2026-12-04) paperwork: 탭을 바꾼 뒤 `frameEval` 로 `#btn-sample` 을 한 번 더 누르면 문서 번호가 그 서류 것(DN-… 등)으로 바뀜. "Shipment & terms"(`#sec-ship`)는 접혀 있어 그 안의 칸(`#f_meta_tracking` 등)은 `#sec-ship summary` 를 먼저 press 해야 point 가 맞음
   - (2026-12-04) pdf 페이지 정리: 타일 버튼 `#o-tiles .tile:nth-child(n) button[data-a=rotr|rotl|del|left|right]`, 저장 `#organize-go`(글자가 "Save N pages"로 바뀜), 완료 `#organize-msg`. qr 읽기: `/reader/`, `#scan-file` `#scan-goes` `#scan-copy`(처음엔 사이트 예시 QR 이 들어 있음). text 비교: `#d-a` `#d-b` `#d-run` `#d-out`. calc 인플레이션: `#infl_amount` `#infl_years` `#infl_rate` `#r_infl div.rbig`
   - 이미지 변환은 JPG→PNG 로 하면 "671% larger" 가 빨갛게 나옴 → PNG→JPG(`samples/trip-photo.png`)로 보여 주기
+  - (2026-12-11) text 정리: 체크칸은 `#n-trim` `#n-spaces` `#n-empty` `#n-breaks` `#n-para` `#n-tabs`(label 은 `up:1`), 실행 `#n-run`. `type` 의 text 에 `\n` 을 넣으면 여러 줄 붙여넣기처럼 보임(cps 40). 글 상자를 point 하기 전에 자막 `top` 을 걷어야 첫 줄이 안 가려짐
+  - (2026-12-11) pdf 비교: `#tab-compare`, `label[for=in-compareA]`·`#in-compareA`(원본), `#in-compareB`(바뀐 버전), `#compare-go`, 결과 문구 "N lines removed, N lines added". 데모 파일 `samples/agreement.pdf` + `agreement-v2.pdf`
+  - (2026-12-11) image 콜라주: `#tab-collage`, 배치 `#clLayout`(auto·c2·c3·row·col·big1), 만들기 `#process`, 결과 그림 `#resimg`(만든 뒤에는 `#view` 가 숨겨짐), 결과 줄 `li.combo`. 데모 사진 `samples/photo-lake|desert|night.jpg`
+  - (2026-12-11) calc 실수령액: `#salary_gross` `#run_salary` `#r_salary div.rbig`, 표 `#r_salary table`. 녹화 환경 기본값은 United States · California(나라·주에 따라 결과가 달라지므로 말할 때 주 이름 포함)
+  - (2026-12-11) paperwork 세금계산서: 양식 `#f_taxCountry`(KR·JP·EU·UK·AU·US·GENERIC·ID·BR·MX·CN·VN). 예시 데이터는 한국어·KRW 로 들어오므로 EU 양식을 보여 줄 땐 `frameEval` 로 `#f_docLang`=en, `#f_meta_currency`=EUR 로 맞춤
+  - (2026-12-11) game 윷놀이: 나라 검색 "Korea" → 카드에 id 를 붙여(`mainEval`) 찾기, 던지기 `#ythrow`(약 1.5초), 결과 `#yres`(매번 다름 — 결과를 말하지 않기). 술자리(Drinking) 게임은 릴스 주제로 쓰지 않기
 
 ## 알려진 사이트 버그 (2026-10-23)
 
@@ -106,6 +113,7 @@
 - (2026-11-13) pdf: 도구 선택 패널에서 탭을 바꾸면 주소는 /protect/ 등으로 바뀌지만 아래 안내 글은 "How to merge PDF files"(병합) 그대로 남음. 영상엔 큰 지장 없음.
 - (2026-11-27) game 사다리타기: 폰 폭(390px 이하)에서 이름·결과 입력칸 두 개가 카드 오른쪽 테두리 밖으로 8px쯤 삐져나옴(360px 에서는 양쪽으로 더 나옴). 영상엔 큰 지장 없음.
 - (2026-12-04) text 글 비교: 한 줄만 바뀌어도 요약이 "1 lines added, 1 lines removed" 로 나옴(단수형 line 이어야 함). 영상엔 큰 지장 없음.
+- (2026-12-11) game 세계 미니게임 Lotería: 규칙 설명은 "54 picture cards" 인데 폰으로 하기 화면은 "Deck of 52"(카드 목록이 52장). 영상에는 쓰지 않음.
 - 작업 환경 메모: `pip` 과 `python3` 이 서로 다른 파이썬을 가리킬 수 있음 → `python3 -m pip install --break-system-packages ...` 로 설치. 시스템 PIL 이 깨져 있으면 `python3 -m pip install --break-system-packages --ignore-installed pillow numpy`. paperwork 는 networkidle0 가 끝나지 않아 probe_tab.js 대신 waitUntil:'load' 로 확인.
 
 ## 사용한 주제
@@ -118,7 +126,8 @@
 - **6주차** 11/21~11/27 (새 시나리오 7편): image-crop(토) / game-world(일) / pdf-img2pdf(월) / calc-percent(화) / qr-barcode(수) / paperwork-proforma(목) / calc-savings(금)
 - **7주차** 11/28~12/4 (새 시나리오 7편, text 사이트·game 새 탭 첫 소개): text-count(토) / game-team(일) / pdf-text(월) / image-colors(화) / calc-breakeven(수) / game-ladder(목) / qr-text(금)
 - **8주차** 12/5~12/11 (새 시나리오 7편): text-case(토) / qr-scan(일) / pdf-organize(월) / image-convert(화) / calc-inflation(수) / paperwork-delivery(목) / text-compare(금)
+- **9주차** 12/12~12/18 (새 시나리오 7편): text-clean(토) / game-yut(일) / pdf-compare(월) / image-collage(화) / calc-takehome(수) / paperwork-tax(목) / text-lines(금)
 
 ### 아직 안 쓴 기능 (아이디어)
 
-텍스트 정리·줄 정렬·찾아 바꾸기 / PDF 양식 채우기·비교 / 이미지 HEIC→JPG·배경화면·배경 제거·얼굴 흐리기·GIF·콜라주(증명사진은 실제 얼굴 사진 필요 — 보류) / 계산기 실수령액·은퇴 / 서류 세금계산서(영수증은 버그 고쳐진 뒤) / 게임 세계 미니게임의 다른 나라·게임 / 폰트 인쇄 시트 촬영 방식·한글
+텍스트 찾아 바꾸기 / PDF 양식 채우기 / 이미지 HEIC→JPG·배경화면·배경 제거·얼굴 흐리기·GIF(증명사진은 실제 얼굴 사진 필요 — 보류) / 계산기 은퇴 / 서류 영수증(버그 고쳐진 뒤) / QR 링크(URL)·색·모양 꾸미기 / 게임 세계 미니게임의 다른 나라·게임 / 폰트 인쇄 시트 촬영 방식·한글
