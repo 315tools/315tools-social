@@ -91,3 +91,37 @@ scene('photo-lake', (120, 190, 240), (220, 240, 250), [(0.5, 0.09, (60, 120, 90)
 scene('photo-desert', (250, 170, 110), (255, 225, 170), [(0.55, 0.07, (215, 140, 80)), (0.7, 0.05, (190, 105, 60)), (0.83, 0.04, (150, 75, 45))], (250, 180, 470, 400, (255, 240, 200)), 5)
 scene('photo-night', (15, 20, 55), (60, 50, 110), [(0.6, 0.1, (30, 35, 70)), (0.75, 0.06, (18, 22, 48))], (1100, 160, 1260, 320, (245, 245, 230)), 9)
 print(sorted(os.listdir(D)))
+# week 10: parcel photo with a made-up shipping label (image-blur) + fillable form PDF (pdf-fillform)
+from reportlab.lib.colors import HexColor
+W3, H3 = 1600, 1200; r3 = np.random.default_rng(21)
+yy3 = np.linspace(0, 1, H3)[:, None]; xx3 = np.linspace(0, 1, W3)[None, :]
+wood = np.stack([150 + 20 * np.sin(xx3 * 40 + 3 * np.sin(yy3 * 6)) + 0 * yy3, 105 + 15 * np.sin(xx3 * 40 + 3 * np.sin(yy3 * 6)) + 0 * yy3, 70 + 10 * np.sin(xx3 * 40) + 0 * yy3], -1)
+wood += r3.normal(0, 5, wood.shape)
+p3 = Image.fromarray(np.clip(wood, 0, 255).astype('uint8')); d3 = ImageDraw.Draw(p3)
+d3.polygon([(260, 170), (1340, 130), (1390, 1080), (220, 1110)], fill=(196, 152, 98))          # box
+d3.polygon([(830, 146), (990, 140), (1015, 1088), (850, 1094)], fill=(210, 175, 125))           # tape
+d3.polygon([(330, 330), (770, 312), (785, 760), (335, 772)], fill=(250, 250, 246))             # label
+def F(s):
+    for f in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf']:
+        if os.path.exists(f): return ImageFont.truetype(f, s)
+    return ImageFont.load_default()
+d3.text((355, 345), 'SHIP TO', fill=(40, 40, 40), font=F(26))
+for k, t in enumerate(['Jordan Lee', '1428 Maple Avenue', 'Springfield 62704', 'Tel 555-0142']):
+    d3.text((355, 395 + k * 48), t, fill=(20, 20, 20), font=F(34))
+for k in range(46):
+    if r3.random() > .35: d3.rectangle([360 + k * 6.5, 620, 363 + k * 6.5, 735], fill=(15, 15, 15))
+d3.text((1060, 420), 'FRAGILE', fill=(170, 40, 30), font=F(60))
+p3.filter(ImageFilter.GaussianBlur(0.7)).save(D + '/parcel.jpg', quality=90)
+c = canvas.Canvas(D + '/signup-form.pdf', pagesize=A4)
+c.setFillColorRGB(.11, .17, .29); c.rect(0, 742, 595, 100, fill=1, stroke=0)
+c.setFillColorRGB(1, 1, 1); c.setFont('Helvetica-Bold', 26); c.drawString(50, 785, 'Blue Peak Trading'); c.setFont('Helvetica', 14); c.drawString(50, 760, 'Workshop sign-up form')
+c.setFillColorRGB(.2, .2, .2); c.setFont('Helvetica', 12); af = c.acroForm
+for k, (lab, nm) in enumerate([('Full name', 'Full name'), ('Email', 'Email'), ('Phone', 'Phone')]):
+    y = 680 - k * 60; c.drawString(50, y + 26, lab)
+    af.textfield(name=nm, tooltip=lab, x=50, y=y, width=360, height=22, borderColor=HexColor('#8899aa'), fillColor=HexColor('#f4f6fa'))
+c.drawString(50, 526, 'Workshop day')
+af.choice(name='Workshop day', tooltip='Workshop day', value='Saturday', options=['Saturday', 'Sunday'], x=50, y=500, width=200, height=22, borderColor=HexColor('#8899aa'), fillColor=HexColor('#f4f6fa'))
+af.checkbox(name='I will bring my own laptop', tooltip='I will bring my own laptop', x=50, y=450, size=16, buttonStyle='check', borderColor=HexColor('#8899aa'))
+c.drawString(75, 453, 'I will bring my own laptop')
+c.showPage(); c.save()
+print(sorted(os.listdir(D)))

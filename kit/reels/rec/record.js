@@ -229,7 +229,7 @@ const FINGER = `<svg viewBox="0 0 52 64" width="52" height="64"><g fill="#fff" s
   }
   async function drag(a) {
     const r = await rect(a), t = await rect({ ...a.to, main: a.to.main ?? a.main });
-    const x0 = r.x + r.w / 2, y0 = r.y + r.h / 2, x1 = t.x + t.w * a.to.fx, y1 = t.y + t.h * a.to.fy;
+    const x0 = r.x + r.w * (a.from ? a.from.fx : .5), y0 = r.y + r.h * (a.from ? a.from.fy : .5), x1 = t.x + t.w * a.to.fx, y1 = t.y + t.h * a.to.fy;
     await point({ ...a, ms: a.ms ?? 700 });
     await pg.evaluate(() => { ['rv-spot'].forEach(i => document.getElementById(i).classList.remove('on')); const fi = document.getElementById('rv-fin'); fi.classList.add('pr'); });
     sfx.push({ k: 'tap', t: now() });

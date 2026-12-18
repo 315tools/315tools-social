@@ -29,7 +29,7 @@
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
 | `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
 | `kit/reels/rec/try.js` | 새 도구 미리 실행해 보기: `node try.js <url> steps.json` (단계: `{m:js}` 본문 · `{t:js}` 도구 칸 · `{up:sel,files}` · `{w:ms}` · `{shot:경로,full}` · `{ctl:1}` 보이는 칸 목록) |
-| `kit/reels/scn/*.json` | 검증된 시나리오 63편 (1~9주차) |
+| `kit/reels/scn/*.json` | 검증된 시나리오 70편 (1~10주차) |
 
 ## 만드는 순서
 
@@ -83,7 +83,7 @@
 - `url`(로컬 포트), `frame`(도구가 iframe 안이면 생략 = `#tool-frame`, calc·game처럼 본문에 있으면 `false`), `prep`(녹화 전 동작)
 - `intro{kicker,title,sub,url,say}` · `scenes[{say,sub,actions}]` · `outro{title,chips[3],url,say}`
 - `say` = 읽는 문장(주소는 풀어서, 숫자 315 금지), `sub` = 자막(`<em>`은 앰버, `<br>` 줄바꿈). 장면 길이는 음성 길이에 자동으로 맞춤.
-- 동작: `scroll{sel,main?,text?,offset,ms}` · `point{sel,main?,text?,up?,label,ms}` · `press{noclick?,keep?,ms}` · `type{sel,main?,text,cps,nochange?}` · `select{sel,main?,value}` · `upload{sel,files:["$SAMPLES/..."]}` · `waitFor{text|re|gone,timeout,ms}` · `draw{sel,glyphs:["A","B","C"] 또는 ["sig"],next}` · `drag{sel,label,to:{sel,fx,fy}}` · `unpoint` · `wait{ms}` · `frameEval{js}` · `mainEval{js}` · `clickLoop{sel}`
+- 동작: `scroll{sel,main?,text?,offset,ms}` · `point{sel,main?,text?,up?,label,ms}` · `press{noclick?,keep?,ms}` · `type{sel,main?,text,cps,nochange?}` · `select{sel,main?,value}` · `upload{sel,files:["$SAMPLES/..."]}` · `waitFor{text|re|gone,timeout,ms}` · `draw{sel,glyphs:["A","B","C"] 또는 ["sig"],next}` · `drag{sel,label,from?:{fx,fy},to:{sel,fx,fy}}` · `unpoint` · `wait{ms}` · `frameEval{js}` · `mainEval{js}` · `clickLoop{sel}`
   - `main:true` = 본문(도구 선택 패널 등), 없으면 도구 칸(iframe). `text` = 그 글자를 포함한 가장 안쪽의 보이는 요소, `up:n` = 부모로 n단계
   - 탭 버튼을 누르면 사이트가 스스로 스크롤하므로 press 뒤 강조는 자동으로 걷힘(`keep:true`로 유지)
   - qr 사이트 탭(`a.tab`)은 누르면 다른 페이지(/wifi/, /vcard/ 등)로 이동 → `url`을 그 페이지로 시작하고 탭은 `press{noclick:true}`. 연락처 카드 경로는 `/vcard/`
@@ -104,6 +104,11 @@
   - (2026-12-11) calc 실수령액: `#salary_gross` `#run_salary` `#r_salary div.rbig`, 표 `#r_salary table`. 녹화 환경 기본값은 United States · California(나라·주에 따라 결과가 달라지므로 말할 때 주 이름 포함)
   - (2026-12-11) paperwork 세금계산서: 양식 `#f_taxCountry`(KR·JP·EU·UK·AU·US·GENERIC·ID·BR·MX·CN·VN). 예시 데이터는 한국어·KRW 로 들어오므로 EU 양식을 보여 줄 땐 `frameEval` 로 `#f_docLang`=en, `#f_meta_currency`=EUR 로 맞춤
   - (2026-12-11) game 윷놀이: 나라 검색 "Korea" → 카드에 id 를 붙여(`mainEval`) 찾기, 던지기 `#ythrow`(약 1.5초), 결과 `#yres`(매번 다름 — 결과를 말하지 않기). 술자리(Drinking) 게임은 릴스 주제로 쓰지 않기
+
+  - (2026-12-18) drag 에 `from:{fx,fy}` 를 주면 요소 가운데가 아니라 그 비율 지점에서 끌기 시작(사진 위에 상자 그리기). image 얼굴 흐리기: `#tab-blur`, 사진 `#view` 위를 drag 하면 모자이크 상자, 적용 `#process`(글자 "Apply"), 결과 `#resimg`. 데모 `samples/parcel.jpg`(가상 송장, 상자 from 0.205,0.31 → to 0.475,0.5)
+  - (2026-12-18) image 배경화면: `#tab-wall`, 기종 `#fBrand` `#fModel`, `button` text "Show whole photo", 폰 미리보기 `#fPrev`, 저장 `#process` 글자는 **"Convert"**(도구마다 Apply/Convert 로 다름 — 자막 맞추기), 결과 `#resimg`. 이미지 편은 prep 에서 `#autoSave` 체크 해제
+  - (2026-12-18) pdf 양식 채우기: `#tab-form`, `#in-form`, 칸 `#ff-0`… (select·checkbox 포함, checkbox 는 `up:1`), 저장 `#form-go`, 완료 `#form-msg` "Done. Your file is ready." 데모 `samples/signup-form.pdf`(AcroForm)
+  - (2026-12-18) calc 은퇴: `button.tab` text "Retirement", `#retire_age` `#retire_mon` … `#run_retire`, 결과 `#r_retire div.rbig` `.rlist`. qr 코드 아래 문구 `#d-caption`. game Bầu Cua: 칸 `.bc-cell[data-b=0~5]`, 흔들기 `#sheet button` text "Shake", 주사위 `#bdice`(결과 매번 다름)
 
 ## 알려진 사이트 버그 (2026-10-23)
 
@@ -127,7 +132,8 @@
 - **7주차** 11/28~12/4 (새 시나리오 7편, text 사이트·game 새 탭 첫 소개): text-count(토) / game-team(일) / pdf-text(월) / image-colors(화) / calc-breakeven(수) / game-ladder(목) / qr-text(금)
 - **8주차** 12/5~12/11 (새 시나리오 7편): text-case(토) / qr-scan(일) / pdf-organize(월) / image-convert(화) / calc-inflation(수) / paperwork-delivery(목) / text-compare(금)
 - **9주차** 12/12~12/18 (새 시나리오 7편): text-clean(토) / game-yut(일) / pdf-compare(월) / image-collage(화) / calc-takehome(수) / paperwork-tax(목) / text-lines(금)
+- **10주차** 12/19~12/25 (새 시나리오 7편): text-replace(토) / game-baucua(일) / pdf-fillform(월) / calc-retire(화) / qr-sign(수) / image-blur(목) / image-wallpaper(금)
 
 ### 아직 안 쓴 기능 (아이디어)
 
-텍스트 찾아 바꾸기 / PDF 양식 채우기 / 이미지 HEIC→JPG·배경화면·배경 제거·얼굴 흐리기·GIF(증명사진은 실제 얼굴 사진 필요 — 보류) / 계산기 은퇴 / 서류 영수증(버그 고쳐진 뒤) / QR 링크(URL)·색·모양 꾸미기 / 게임 세계 미니게임의 다른 나라·게임 / 폰트 인쇄 시트 촬영 방식·한글
+이미지 HEIC→JPG·배경 제거·GIF(증명사진은 실제 얼굴 사진 필요 — 보류) / 서류 영수증(버그 고쳐진 뒤 — 2026-12-18 확인 시 아직 소계·세금 줄 없음) / QR 전체 화면 보기 / 게임 세계 미니게임의 다른 나라·게임(Mölkky·Antakshari 등) / 폰트 인쇄 시트 촬영 방식·한글
