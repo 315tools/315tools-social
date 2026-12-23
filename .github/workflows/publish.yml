@@ -2,7 +2,8 @@ name: 인스타 발행
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 30분마다 발행 시간이 된 게시물 확인 (카드 21:00, 릴스 12:00 KST)
+    # GitHub 예약은 자주 건너뛴다. 정각·30분을 피해 여러 번 걸어 두고, 실행되면 다음 게시 시각까지 기다렸다가 올린다.
+    - cron: "7,23,41,53 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,23 +24,31 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
 
-      - name: 발행
-        id: publish
-        continue-on-error: true
+      # 지난 게시물을 올리고 바로 결과를 저장한 뒤, 5시간 15분 안에 다음 게시물이 있으면 기다렸다가 올린다.
+      # 기다린 뒤에는 저장소를 새로 받으므로, 그사이 "hold" 로 바꾼 게시물은 올라가지 않는다.
+      - name: 발행 (예정 시각까지 대기 포함)
         env:
           IG_TOKEN_TOOLS: ${{ secrets.IG_TOKEN_TOOLS }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python scripts/publish.py
-
-      - name: 결과 저장
         run: |
           git config user.name "315tools-social bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A docs
-          git diff --cached --quiet || { git commit -m "발행 결과 반영 $(date +%F_%H%M)"; git pull --rebase; git push; }
-
-      - name: 실패 알림
-        if: steps.publish.outcome == 'failure'
-        run: |
-          echo "발행 실패가 있습니다. post.json 의 result.error 를 확인하세요."
-          exit 1
+          END=$(( $(date +%s) + 18900 ))
+          FAIL=0
+          while true; do
+            python scripts/publish.py || FAIL=1
+            git add -A docs
+            if ! git diff --cached --quiet; then
+              git commit -m "발행 결과 반영 $(date +%F_%H%M)"
+              for k in 1 2 3; do git pull --rebase && git push && break; [ "$k" = 3 ] && exit 1; sleep 10; done
+            fi
+            S=$(python scripts/next_wait.py $(( END - $(date +%s) )))
+            [ -z "$S" ] && break
+            echo "다음 게시까지 ${S}초 대기"
+            sleep "$S"
+            git pull --rebase || exit 1
+          done
+          if [ "$FAIL" = 1 ]; then
+            echo "발행 실패가 있습니다. post.json 의 result.error 를 확인하세요."
+            exit 1
+          fi

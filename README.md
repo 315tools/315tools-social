@@ -7,7 +7,7 @@
 1. **매주 금요일 Claude 예약 작업**이 다음 주(토~금) 카드뉴스 7개와 릴스 7편을 만들어 이 저장소에 push 한다.
    - `docs/posts/<날짜>/card/` — `01.jpg`(1080×1350) + `post.json`
    - `docs/posts/<날짜>/reel/` — `reel.mp4`(1080×1920) + `post.json`
-2. **GitHub Actions**(`publish.yml`, 30분마다)가 발행 시간이 지난 게시물을 인스타 API로 올리고 결과를 `post.json` 에 적는다.
+2. **GitHub Actions**(`publish.yml`, 시간당 여러 번 예약 + 게시 시각 전 5시간 15분 안이면 기다렸다가 발행)가 발행 시간이 지난 게시물을 인스타 API로 올리고 결과를 `post.json` 에 적는다.
 3. 토큰은 매달 1일 자동 갱신(`refresh-token.yml`), 매주 월요일 연결 확인(`check.yml` → `reports/account.json`).
 
 `config/account.json` 의 `start_date`(2026-10-31) 이전 게시물은 올리지 않는다. 2주차(10/24~10/30)는 Business Suite에 예약돼 있기 때문.

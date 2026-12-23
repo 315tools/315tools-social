@@ -1,7 +1,7 @@
 # 315tools 카드뉴스 주간 제작 RUNBOOK
 
 @315tools_official 에 매일 밤 9시(KST) 올라가는 카드뉴스 7개를 매주 한 번에 만드는 방법.
-발행은 이 저장소의 GitHub Actions(`publish.yml`, 30분마다)가 한다. Business Suite 예약은 더 이상 쓰지 않는다.
+발행은 이 저장소의 GitHub Actions(`publish.yml`, 시간당 여러 번 예약 + 게시 시각 전 5시간 15분 안이면 기다렸다가 발행)가 한다. Business Suite 예약은 더 이상 쓰지 않는다.
 
 ## 규칙
 
