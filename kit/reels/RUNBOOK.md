@@ -6,9 +6,12 @@
 ## 규칙
 
 - 매주 7편(하루 1편). 게시 기간 = 작업일(금) 다음 날 토요일 ~ 그다음 금요일, 매일 12:00 KST.
-- 1080×1920 세로 MP4, 30fps, H.264/AAC, 20~35초 목표(최대 40초), 30MB 이하.
+- 1080×1920 세로 MP4, 30fps, H.264/AAC, 30~45초 목표(최대 50초), 30MB 이하.
 - 영어 AI 내레이션(Kokoro `af_heart`) + 영어 자막 + 효과음.
-- 구성: 인트로 카드 → 실제 사이트 조작 3~4단계(STEP n/N) → 아웃트로 카드(잠금 아이콘, 체크 칩 3개, Link in bio, 주소) → **브랜드 마무리(약 3초)**: 큰 `315tools` 로고(315 흰색·tools 앰버) + 밑줄 + `three · one · five · tools` 칩 + 315tools.com + 음성 "Three, one, five tools." + 차임.
+- **양식 v3 (2026-12-23 사용자 요청: 더 세련되고 부드럽고 자세하게)**. 남색 배경 하나로 끊김 없이 이어짐: 제목(휴대폰이 아래에서 대기) → 휴대폰이 올라오며 실제 사이트 조작 3~5단계(위쪽에 진행 막대 + 큰 제목 + 작은 설명 한 줄, 자막이 사이트 화면을 가리지 않음) → 정리 화면(체크 3줄 + 주소 버튼 + Link in bio) → 브랜드 마무리(315tools 로고 + three one five tools + 음성).
+- **새 시나리오에는 자세한 설명을 꼭 넣기**: 장면마다 `note`(제목 아래 작은 글 한 줄, 45자 안팎: 왜 하는지·무엇이 달라지는지), `outro.recap`(이 도구로 할 수 있는 것 3줄, 각 34자 이내), `say`는 장면마다 1~3문장(누르는 법 + 왜/결과). 이미 화면에 보이는 말만 되풀이하지 않기. 사실만(도구에서 확인한 것).
+- `intro.title` 은 38자 안팎(4줄 이내), `sub` 는 2줄 이내(`<br>` 로 나눔). 주소는 휴대폰 주소창과 음성에 나오므로 `sub` 에 주소를 쓰지 않아도 됨.
+- **표지**: 영상과 함께 만들어지는 `<이름>.cover.jpg` 를 `cover.jpg` 로 같이 올리고 post.json 에 `"cover":"cover.jpg"` 를 꼭 넣기. 빠지면 프로필 목록에 제목 없는 사이트 화면만 보임(12/22까지의 문제).
 - **발음 규칙**: 315tools 는 영어로도 "three one five tools"(한글 삼일오툴즈). `say`에 숫자 `315` 금지 — Kokoro가 "three hundred fifteen"으로 읽음. 주소는 "p d f dot three one five tools dot com"처럼 풀어 쓰기. 자막(`sub`)·화면 글자는 그대로 315tools.
 - **누를 곳은 반드시 `point` → `press`**: 스포트라이트 + 앰버 테두리 + 손가락 + 말풍선("Tap ~"). 입력은 `type`으로 한 글자씩.
 - 사이트(pdf·image·calc·paperwork·font·game·qr·text, 새 사이트가 생기면 포함)를 고르게. text = 315tools.com/text (2026-11-26 추가), game에는 팀 나누기·사다리타기가 추가됨. 같은 주에 한 사이트 최대 2편. 아래 "사용한 주제"와 겹치지 않게.
@@ -19,12 +22,13 @@
 
 | 경로 | 역할 |
 | --- | --- |
-| `kit/reels/rec/record.js` | 사이트 녹화 + 오버레이(스포트라이트·손가락·자막·카드·브랜드 마무리) |
+| `kit/reels/rec/record.js` | 사이트를 실제로 조작하며 화면만 깨끗하게 저장 + 움직임 기록(timeline.json) |
 | `kit/reels/rec/tts.py` | 시나리오의 `say` 문장 → 음성 wav |
-| `kit/reels/rec/assemble.py` | 녹화 프레임 + 음성 + 효과음 → MP4 |
+| `kit/reels/rec/compose.py` | 휴대폰·확대·강조·제목·정리 화면을 그리고 음성·효과음·잔잔한 배경음을 합쳐 MP4 + 표지 |
 | `kit/reels/rec/make_reel.sh` | 위 3개를 순서대로 실행 (한 편 만들기) |
 | `kit/reels/rec/serve.py` | 사이트 저장소의 각 사이트를 로컬 포트로 띄움 |
 | `kit/reels/rec/probe.js`, `probe_tab.js` | 새 시나리오용 버튼·입력칸 선택자 찾기 |
+| `kit/reels/rec/contact.sh` | 여러 장면 PNG 를 한 장으로 모아 보기 |
 | `kit/reels/rec/sheet.sh`, `bigsheet.sh` | 영상 10장 미리보기(검사용). bigsheet = 2줄×5장, 더 크게 |
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
 | `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
@@ -44,7 +48,7 @@
    cd /home/claude/rec
    npm init -y && npm i @sparticuz/chromium@131 puppeteer-core@23
    npm pack @fontsource/noto-sans@5.1.0 && tar xzf fontsource-noto-sans-5.1.0.tgz
-   pip install --break-system-packages kokoro-onnx soundfile reportlab fonttools
+   python3 -m pip install --break-system-packages kokoro-onnx soundfile reportlab fonttools cairocffi opencv-python-headless
    mkdir -p dl
    curl -L -o dl/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
    curl -L -o dl/voices.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
@@ -59,16 +63,17 @@
    - `node probe.js http://127.0.0.1:<포트>/ shot.png` 로 버튼·입력칸 선택자 확인 후 작성
    - 결과 화면 문구는 미리 한 번 실행해 확인해서 `waitFor` 에 사용
    - 사이트가 여러 언어/나라 블록을 숨겨 두고 있어(예: paperwork 국가 가이드) `text` 선택자는 화면에 보이는 요소만 잡음. 대문자로 보이는 제목도 실제 textContent는 소문자일 수 있음(CSS uppercase)
-4. 한 편씩 **순서대로** 만들기 (동시에 돌리면 느려져 영상이 늘어짐)
+4. 한 편씩 **순서대로** 만들기 (한 편에 3~4분. 움직임은 컴퓨터 속도와 상관없이 항상 고른 30fps)
    ```bash
    KOKORO_DIR=dl ./make_reel.sh scn/<id>.json reels/<id>.mp4
    ```
-5. **검사**: `./sheet.sh reels/<id>.mp4 sheet.png` 를 직접 열어 확인 — 스포트라이트가 누르는 버튼 위에 있는지, 자막이 카드·버튼을 가리지 않는지, 결과 화면이 나오는지, 길이 40초 이하. 문제 있으면 시나리오 고쳐 다시.
-   - 화면 아래쪽 칸을 point 하면 자막이 위로 올라가고(`top`), 다음 장면 첫 순간에도 위에 남아 있음 → 다음 장면 대상이 위쪽이면 첫 동작에 `{"do":"mainEval","js":"document.getElementById('rv-sub').classList.remove('top')"}`
-   - 입력칸이 화면 밖이면 `type`의 focus가 페이지를 스크롤해 강조가 어긋남 → point 전에 `scroll`로 먼저 보이게
-6. 날짜별 폴더에 넣기: `docs/posts/<YYYY-MM-DD>/reel/reel.mp4` + `post.json`
+5. **검사**: `./bigsheet.sh reels/<id>.mp4 sheet.png` 와 표지를 직접 열어 확인 — 강조 테두리가 누르는 버튼 위에 있는지, 결과 화면이 나오는지, 제목·설명이 두 줄을 넘지 않는지, 길이 50초 이하. `WARN target outside the safe area` 가 나오면 그 동작 앞에 `scroll` 을 넣기. 문구만 고칠 때는 `KEEP=폴더` 로 만든 뒤 `python3 compose.py scn/<id>.json 폴더/rec 폴더/vo reels/<id>.mp4` 만 다시(장면 수가 같을 때). 인스타 화면에 가려지는 아래쪽 1/4 에는 중요한 것이 오지 않게.
+   - 화면 아래쪽 대상은 `point` 가 알아서 위로 스크롤함. 누른 뒤 결과가 다른 곳에 나오면 `scroll` 로 결과를 보여 주기(예: `scn/game-wheel.json`)
+   - v2 시나리오에 있는 `rv-sub` 관련 `mainEval` 은 이제 필요 없음(있어도 문제없음)
+   - game 사이트는 사이트 애니메이션도 영상 시계에 맞춰 돌아감. 다른 사이트에서 필요하면 시나리오에 `"clock":true`. 배경음을 빼려면 `"music":false`
+6. 날짜별 폴더에 넣기: `docs/posts/<YYYY-MM-DD>/reel/reel.mp4` + `cover.jpg` + `post.json`
    ```json
-   {"date":"2026-11-07","type":"reel","topic":"<시나리오 id>","video":"reel.mp4","caption":"<영문 본문>","status":"ready"}
+   {"date":"2026-11-07","type":"reel","topic":"<시나리오 id>","video":"reel.mp4","cover":"cover.jpg","caption":"<영문 본문>","status":"ready"}
    ```
    - caption: 영문만, 이모지 약간, 단계 번호, "Link in bio", 해시태그 5~6개, **마지막 해시태그 뒤 공백 1개**. 한국어 번역은 넣지 않음.
 7. `python3 scripts/publish.py --dry-run` → 7편이 대기 목록에 있는지 확인
@@ -81,7 +86,7 @@
 ## 시나리오 형식 (`scn/<id>.json`)
 
 - `url`(로컬 포트), `frame`(도구가 iframe 안이면 생략 = `#tool-frame`, calc·game처럼 본문에 있으면 `false`), `prep`(녹화 전 동작)
-- `intro{kicker,title,sub,url,say}` · `scenes[{say,sub,actions}]` · `outro{title,chips[3],url,say}`
+- `intro{kicker,title,sub,url,say}` · `scenes[{say,sub,note,actions}]` · `outro{title,recap[3],chips[3],url,say}` (본보기: `scn/image-blur.json`, `scn/image-wallpaper.json`, `scn/game-wheel.json`)
 - `say` = 읽는 문장(주소는 풀어서, 숫자 315 금지), `sub` = 자막(`<em>`은 앰버, `<br>` 줄바꿈). 장면 길이는 음성 길이에 자동으로 맞춤.
 - 동작: `scroll{sel,main?,text?,offset,ms}` · `point{sel,main?,text?,up?,label,ms}` · `press{noclick?,keep?,ms}` · `type{sel,main?,text,cps,nochange?}` · `select{sel,main?,value}` · `upload{sel,files:["$SAMPLES/..."]}` · `waitFor{text|re|gone,timeout,ms}` · `draw{sel,glyphs:["A","B","C"] 또는 ["sig"],next}` · `drag{sel,label,from?:{fx,fy},to:{sel,fx,fy}}` · `unpoint` · `wait{ms}` · `frameEval{js}` · `mainEval{js}` · `clickLoop{sel}`
   - `main:true` = 본문(도구 선택 패널 등), 없으면 도구 칸(iframe). `text` = 그 글자를 포함한 가장 안쪽의 보이는 요소, `up:n` = 부모로 n단계
@@ -132,7 +137,7 @@
 - **7주차** 11/28~12/4 (새 시나리오 7편, text 사이트·game 새 탭 첫 소개): text-count(토) / game-team(일) / pdf-text(월) / image-colors(화) / calc-breakeven(수) / game-ladder(목) / qr-text(금)
 - **8주차** 12/5~12/11 (새 시나리오 7편): text-case(토) / qr-scan(일) / pdf-organize(월) / image-convert(화) / calc-inflation(수) / paperwork-delivery(목) / text-compare(금)
 - **9주차** 12/12~12/18 (새 시나리오 7편): text-clean(토) / game-yut(일) / pdf-compare(월) / image-collage(화) / calc-takehome(수) / paperwork-tax(목) / text-lines(금)
-- **10주차** 12/19~12/25 (새 시나리오 7편): text-replace(토) / game-baucua(일) / pdf-fillform(월) / calc-retire(화) / qr-sign(수) / image-blur(목) / image-wallpaper(금)
+- **10주차** 12/19~12/25 (새 시나리오 7편): text-replace(토) / game-baucua(일) / pdf-fillform(월) / calc-retire(화) / qr-sign(수) / image-blur(목) / image-wallpaper(금) — 목·금 2편은 12/23 대화에서 v3 양식으로 다시 만들어 교체
 
 ### 아직 안 쓴 기능 (아이디어)
 
