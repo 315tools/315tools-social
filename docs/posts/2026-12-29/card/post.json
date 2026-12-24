@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-29",
+  "type": "card",
+  "topic": "부가세 빼기-£120(영국 20% 포함)→£100+£20",
+  "slides": [
+    "01.jpg"
+  ],
+  "caption": "A price is £120 including 20% VAT. How much of it is tax? 🧾\n\nNot £24. The 20% is added to the price before tax, so:\n✅ Price before tax: £100\n✅ VAT: £20\n\n1️⃣ Open calc.315tools.com and pick your country\n2️⃣ Choose VAT / sales tax, then Remove tax from a price\n3️⃣ Type the total\n\nIt uses 2026 rates for 11 countries and every US state. For reference only, so check with a tax professional for exact amounts.\n\nLink in bio 👆\n\n#vat #salestax #smallbusiness #bookkeeping #moneytips #freetools #315tools ",
+  "status": "ready"
+}

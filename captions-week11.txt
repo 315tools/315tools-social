@@ -1,0 +1,189 @@
+315tools 카드뉴스 11주차 (2026-12-26 ~ 2027-01-01, 매일 21:00 KST)
+
+==== 2026-12-26 | QR 팁-QR 열기 전에 주소 확인(QR 읽기) ====
+Not sure about that QR code? Look inside before you open it 🔎
+
+1️⃣ Open qr.315tools.com and choose Read a QR code
+2️⃣ Add a photo or a screenshot of the code
+3️⃣ Read the full address, then decide
+
+Fake QR stickers on parking meters and posters are a known scam. Check that the address belongs to the organization you expect. Your image never leaves your device.
+
+Every 315tools site is free, with no sign-up.
+
+Link in bio 👆
+
+#qrcode #onlinesafety #scamalert #phishing #techtips #freetools #315tools
+
+[한국어 번역]
+저 QR 코드, 믿어도 될까요? 열기 전에 안을 먼저 확인하세요 🔎
+
+1️⃣ qr.315tools.com 에서 QR 읽기 선택
+2️⃣ QR 코드 사진이나 스크린샷 넣기
+3️⃣ 전체 주소를 읽고 열지 결정하기
+
+주차 요금기나 포스터에 가짜 QR 스티커를 붙이는 사기가 알려져 있습니다. 주소가 예상한 기관의 것인지 확인하세요. 이미지는 기기 밖으로 나가지 않습니다.
+
+315tools 전체 사이트는 무료이고 가입이 없습니다.
+
+프로필 링크 👆
+
+==== 2026-12-27 | PDF→이미지-필요한 쪽만 JPG·PNG로 ====
+Need one PDF page as a picture? 🖼️
+
+1️⃣ Open pdf.315tools.com and choose PDF to Image
+2️⃣ Type the pages you want, like 1, 3~5 (leave it empty for every page)
+3️⃣ Pick JPG or PNG, then tap Convert
+
+JPG makes smaller files. PNG keeps text and lines sharpest. Choose 150 dpi for sharing or 300 dpi for printing. Your PDF stays on your device.
+
+Link in bio 👆
+
+#pdf #pdftojpg #pdftools #productivity #officetips #freetools #315tools
+
+[한국어 번역]
+PDF 한 쪽만 그림으로 필요하세요? 🖼️
+
+1️⃣ pdf.315tools.com 에서 PDF→이미지 선택
+2️⃣ 원하는 쪽 입력, 예: 1, 3~5 (비워 두면 전체 쪽)
+3️⃣ JPG 또는 PNG를 고르고 변환 누르기
+
+JPG는 파일이 작고, PNG는 글자와 선이 가장 선명합니다. 공유용은 150 dpi, 인쇄용은 300 dpi를 고르세요. PDF는 기기에 그대로 남습니다.
+
+프로필 링크 👆
+
+==== 2026-12-28 | 사진에서 색상 코드(HEX) 뽑기 ====
+Love the colors in a photo? Get their codes 🎨
+
+1️⃣ Open image.315tools.com and choose Colors
+2️⃣ Add a photo or a logo and tap Extract colors
+3️⃣ Read the HEX codes, or click any spot to pick that exact color
+
+Use them to match a website, slide or poster to your brand photo. You can also copy the palette as CSS. Your photo never leaves your device.
+
+Link in bio 👆
+
+#colorpalette #hexcode #branding #designtips #webdesign #freetools #315tools
+
+[한국어 번역]
+사진 속 색이 마음에 드시나요? 색상 코드를 뽑아 보세요 🎨
+
+1️⃣ image.315tools.com 에서 색상 선택
+2️⃣ 사진이나 로고를 넣고 색상 추출 누르기
+3️⃣ HEX 코드를 확인하거나, 원하는 지점을 눌러 그 색을 정확히 고르기
+
+웹사이트·슬라이드·포스터를 브랜드 사진 색에 맞출 때 쓰세요. 색상표를 CSS로 복사할 수도 있습니다. 사진은 기기 밖으로 나가지 않습니다.
+
+프로필 링크 👆
+
+==== 2026-12-29 | 부가세 빼기-£120(영국 20% 포함)→£100+£20 ====
+A price is £120 including 20% VAT. How much of it is tax? 🧾
+
+Not £24. The 20% is added to the price before tax, so:
+✅ Price before tax: £100
+✅ VAT: £20
+
+1️⃣ Open calc.315tools.com and pick your country
+2️⃣ Choose VAT / sales tax, then Remove tax from a price
+3️⃣ Type the total
+
+It uses 2026 rates for 11 countries and every US state. For reference only, so check with a tax professional for exact amounts.
+
+Link in bio 👆
+
+#vat #salestax #smallbusiness #bookkeeping #moneytips #freetools #315tools
+
+[한국어 번역]
+부가세 20%가 포함된 가격이 £120입니다. 세금은 얼마일까요? 🧾
+
+£24가 아닙니다. 20%는 세전 가격에 붙는 것이므로:
+✅ 세전 가격: £100
+✅ 부가세: £20
+
+1️⃣ calc.315tools.com 에서 국가 선택
+2️⃣ 부가세/판매세 → 가격에서 세금 빼기 선택
+3️⃣ 총액 입력
+
+11개국과 미국 모든 주의 2026년 세율을 씁니다. 참고용이니 정확한 금액은 세무 전문가에게 확인하세요.
+
+프로필 링크 👆
+
+==== 2026-12-30 | 세금계산서-나라별 양식 고르기 ====
+Billing a customer? A tax invoice needs different details in each country 🧾
+
+1️⃣ Open paperwork.315tools.com and choose Tax invoice
+2️⃣ Pick a format: EU, UK, Korea, Japan, Australia / New Zealand, US and more
+3️⃣ Fill it in and save as PDF, Word or Excel
+
+Good to know: some countries require tax invoices to be issued through a government system. This form does not replace those, so read the note under the format you pick.
+
+Your company details stay on your device.
+
+Link in bio 👆
+
+#taxinvoice #invoice #smallbusiness #bookkeeping #freelancer #freetools #315tools
+
+[한국어 번역]
+거래처에 청구하시나요? 세금계산서에 들어갈 내용은 나라마다 다릅니다 🧾
+
+1️⃣ paperwork.315tools.com 에서 세금계산서 선택
+2️⃣ 양식 고르기: EU, 영국, 한국, 일본, 호주/뉴질랜드, 미국 등
+3️⃣ 내용을 채우고 PDF·워드·엑셀로 저장
+
+참고: 일부 국가는 정부 시스템으로 세금계산서를 발행해야 합니다. 이 양식이 그 시스템을 대신하지는 않으니, 고른 양식 아래의 안내를 읽어 주세요.
+
+회사 정보는 기기에 그대로 남습니다.
+
+프로필 링크 👆
+
+==== 2026-12-31 | 손글씨 폰트-시트 사진이 인식 안 될 때(모서리 맞추기) ====
+Making a font from your handwriting, but the photo of your sheet isn't recognized? ✍️
+
+1️⃣ Retake it from straight above, in bright, even light with no shadow
+2️⃣ Keep all four black corner squares in the picture
+3️⃣ Still not working? Tap Set corners and drag the four circles onto the squares
+
+A flatbed scan at 300 dpi or more works even better. Your photos never leave your device.
+
+Link in bio 👆
+
+#handwriting #fontmaker #customfont #lettering #diyfont #freetools #315tools
+
+[한국어 번역]
+손글씨 폰트를 만드는데 시트 사진이 인식되지 않나요? ✍️
+
+1️⃣ 밝고 고른 빛에서 그림자 없이, 바로 위에서 다시 찍기
+2️⃣ 네 모서리의 검은 사각형이 모두 사진에 들어오게 하기
+3️⃣ 그래도 안 되면 모서리 맞추기를 누르고 동그라미 4개를 사각형 위로 끌기
+
+평판 스캐너로 300 dpi 이상 스캔하면 더 잘 됩니다. 사진은 기기 밖으로 나가지 않습니다.
+
+프로필 링크 👆
+
+==== 2027-01-01 | 새해 첫날-세계 미니게임 60개·38개국 ====
+Happy New Year! 🎉 Start 2027 with a game you've never played.
+
+1️⃣ Open game.315tools.com and scroll to Mini games from around the world
+2️⃣ Search or browse by country, or tap Everyday for family games
+3️⃣ Tap Playable on phone to see the ones you can play right away
+
+There are 60 games from 38 countries, each with short rules. Try Yut-nori from Korea or Rock, Paper, Scissors from Japan.
+
+Which country will you pick first?
+
+Link in bio 👆
+
+#happynewyear #newyear2027 #familygames #partygames #gamenight #freetools #315tools
+
+[한국어 번역]
+새해 복 많이 받으세요! 🎉 2027년을 처음 해 보는 게임으로 시작해 보세요.
+
+1️⃣ game.315tools.com 에서 세계 미니게임까지 내려가기
+2️⃣ 나라로 검색하거나 둘러보기, 가족 게임은 일상(Everyday) 누르기
+3️⃣ 휴대폰으로 바로 할 수 있는 게임은 Playable on phone 누르기
+
+38개국 게임 60개가 짧은 규칙과 함께 있습니다. 한국의 윷놀이나 일본의 가위바위보를 해 보세요.
+
+어느 나라 게임부터 해 보시겠어요?
+
+프로필 링크 👆
