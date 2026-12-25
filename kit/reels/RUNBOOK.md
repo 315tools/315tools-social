@@ -32,8 +32,9 @@
 | `kit/reels/rec/sheet.sh`, `bigsheet.sh` | 영상 10장 미리보기(검사용). bigsheet = 2줄×5장, 더 크게 |
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
 | `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
+| `kit/reels/rec/font_sheet.js`, `make_font_sheet.py` | 손글씨 시트 편용 `samples/handwriting-sheet.jpg` 생성: 사이트 시트 PDF 를 `sheet_dl/` 로 받고 오픈 폰트(`npm pack @fontsource/patrick-hand`)로 칸을 채운 사진 만들기 |
 | `kit/reels/rec/try.js` | 새 도구 미리 실행해 보기: `node try.js <url> steps.json` (단계: `{m:js}` 본문 · `{t:js}` 도구 칸 · `{up:sel,files}` · `{w:ms}` · `{shot:경로,full}` · `{ctl:1}` 보이는 칸 목록) |
-| `kit/reels/scn/*.json` | 검증된 시나리오 70편 (1~10주차) |
+| `kit/reels/scn/*.json` | 검증된 시나리오 77편 (1~11주차) |
 
 ## 만드는 순서
 
@@ -48,7 +49,7 @@
    cd /home/claude/rec
    npm init -y && npm i @sparticuz/chromium@131 puppeteer-core@23
    npm pack @fontsource/noto-sans@5.1.0 && tar xzf fontsource-noto-sans-5.1.0.tgz
-   python3 -m pip install --break-system-packages kokoro-onnx soundfile reportlab fonttools cairocffi opencv-python-headless
+   python3 -m pip install --break-system-packages kokoro-onnx soundfile reportlab fonttools cairocffi opencv-python-headless pypdf cryptography pymupdf
    mkdir -p dl
    curl -L -o dl/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
    curl -L -o dl/voices.bin  https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
@@ -115,6 +116,14 @@
   - (2026-12-18) pdf 양식 채우기: `#tab-form`, `#in-form`, 칸 `#ff-0`… (select·checkbox 포함, checkbox 는 `up:1`), 저장 `#form-go`, 완료 `#form-msg` "Done. Your file is ready." 데모 `samples/signup-form.pdf`(AcroForm)
   - (2026-12-18) calc 은퇴: `button.tab` text "Retirement", `#retire_age` `#retire_mon` … `#run_retire`, 결과 `#r_retire div.rbig` `.rlist`. qr 코드 아래 문구 `#d-caption`. game Bầu Cua: 칸 `.bc-cell[data-b=0~5]`, 흔들기 `#sheet button` text "Shake", 주사위 `#bdice`(결과 매번 다름)
 
+  - (2026-12-25) 음성(tts.py)은 한 편에 40초쯤, 녹화·합치기는 3편을 동시에 돌려도 됨(4코어에서 7편 약 5분). 음성만 먼저 다 만들어 길이를 확인하면 빠름
+  - (2026-12-25) image GIF: `#tab-gif`, `#gfDelay` `#gfWidth` `#gfLoop` `#files`, 만들기 `#process`, 결과 `#resimg`. 움직이는 결과는 `point` 대신 `wait` 로 보여 줘야 영상에서도 움직임
+  - (2026-12-25) pdf 암호 해제: `#tab-protect` 에 잠긴 파일(`samples/agreement-locked.pdf`)을 넣으면 `button[data-v=unlock]` 로 자동 전환, 암호 `#p-pw3`, 실행 `#protect-go`, 완료 `#protect-msg`
+  - (2026-12-25) qr: 주소·색 칸은 `type` 으로 한 글자씩 넣으면 중간에 빨간 오류가 뜨고 칸이 밀림 → `select` 동작으로 한 번에 넣기(붙여넣기처럼). 전체 화면 `#big-btn` → `#big-img`
+  - (2026-12-25) paperwork 디자인: 로고 `label` text "Choose logo"·`#logo-file`·`#logo-box`, `#sec-design summary`, 색 조합 `button.preset[data-idx="0~8"]`, 미리보기 머리글 `#sheet .hdr`. 예시 데이터에 실제 은행 이름이 있으니 prep 에서 은행 칸을 비우기
+  - (2026-12-25) font 시트: 글자 묶음 `button.pk`, `#pdfBtn`, 사진 `#fileinput`, 인식 결과 "65 of 65 boxes", 시험 입력 `#ptext`, 만들기 `#build`, 완료 `#status` "Saved:". Latin 만 고르면 숫자·느낌표는 기본 글꼴로 나오므로 입력하지 않기
+  - (2026-12-25) game 아래에서 올라오는 창의 버튼은 화면 맨 아래라 가려짐 → `mainEval` 로 `#sheet .sheet-box` 의 paddingBottom 을 190px 로(`scn/game-stop.json`). Stop: `#lgo` `#ll` `#lstop`, 결과 문구 `#sheetBody #msg`
+
 ## 알려진 사이트 버그 (2026-10-23)
 
 - paperwork 패킹리스트: 포장 수량 입력 중에는 CBM 칸이 맞게(예: 4.32) 나오지만 칸을 벗어나면(change) 0으로 돌아감. 미리보기 합계는 정확. → 영상은 `type{nochange:true}` 로 입력 중 상태를 보여 줌. 사이트가 고쳐지면 nochange 빼도 됨.
@@ -124,6 +133,8 @@
 - (2026-11-27) game 사다리타기: 폰 폭(390px 이하)에서 이름·결과 입력칸 두 개가 카드 오른쪽 테두리 밖으로 8px쯤 삐져나옴(360px 에서는 양쪽으로 더 나옴). 영상엔 큰 지장 없음.
 - (2026-12-04) text 글 비교: 한 줄만 바뀌어도 요약이 "1 lines added, 1 lines removed" 로 나옴(단수형 line 이어야 함). 영상엔 큰 지장 없음.
 - (2026-12-11) game 세계 미니게임 Lotería: 규칙 설명은 "54 picture cards" 인데 폰으로 하기 화면은 "Deck of 52"(카드 목록이 52장). 영상에는 쓰지 않음.
+- (2026-12-25) paperwork: 폰 폭(640px 이하)에서 문서 미리보기의 품목 표가 깨짐(머리줄이 사라지고 칸이 2열 상자로 쌓임). 입력 표를 카드로 바꾸는 `@media (max-width:640px) table.items` 규칙이 같은 class 를 쓰는 미리보기 표에도 걸림. 내려받은 PDF 는 정상. → 영상은 미리보기 머리글(`#sheet .hdr`)을 강조.
+- (2026-12-25) font: 한 장일 때 "1 sheets", "Download sheet PDF (1 pages)" 로 나옴(단수형이어야 함). 영상엔 큰 지장 없음.
 - 작업 환경 메모: `pip` 과 `python3` 이 서로 다른 파이썬을 가리킬 수 있음 → `python3 -m pip install --break-system-packages ...` 로 설치. 시스템 PIL 이 깨져 있으면 `python3 -m pip install --break-system-packages --ignore-installed pillow numpy`. paperwork 는 networkidle0 가 끝나지 않아 probe_tab.js 대신 waitUntil:'load' 로 확인.
 
 ## 사용한 주제
@@ -138,7 +149,8 @@
 - **8주차** 12/5~12/11 (새 시나리오 7편): text-case(토) / qr-scan(일) / pdf-organize(월) / image-convert(화) / calc-inflation(수) / paperwork-delivery(목) / text-compare(금)
 - **9주차** 12/12~12/18 (새 시나리오 7편): text-clean(토) / game-yut(일) / pdf-compare(월) / image-collage(화) / calc-takehome(수) / paperwork-tax(목) / text-lines(금)
 - **10주차** 12/19~12/25 (새 시나리오 7편): text-replace(토) / game-baucua(일) / pdf-fillform(월) / calc-retire(화) / qr-sign(수) / image-blur(목) / image-wallpaper(금) — 목·금 2편은 12/23 대화에서 v3 양식으로 다시 만들어 교체
+- **11주차** 12/26~1/1 (새 시나리오 7편, 모두 v3): image-gif(토) / game-stop(일) / pdf-unlock(월) / calc-loan-years(화) / qr-screen(수) / paperwork-brand(목) / font-sheet(금)
 
 ### 아직 안 쓴 기능 (아이디어)
 
-이미지 HEIC→JPG·배경 제거·GIF(증명사진은 실제 얼굴 사진 필요 — 보류) / 서류 영수증(버그 고쳐진 뒤 — 2026-12-18 확인 시 아직 소계·세금 줄 없음) / QR 전체 화면 보기 / 게임 세계 미니게임의 다른 나라·게임(Mölkky·Antakshari 등) / 폰트 인쇄 시트 촬영 방식·한글
+이미지 HEIC→JPG·배경 제거(증명사진은 실제 얼굴 사진 필요 — 보류) / 서류 영수증(버그 고쳐진 뒤 — 2026-12-18 확인 시 아직 소계·세금 줄 없음) / 게임 세계 미니게임의 다른 나라·게임(Mölkky·Antakshari 등) / 폰트 한글

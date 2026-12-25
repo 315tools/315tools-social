@@ -125,3 +125,10 @@ af.checkbox(name='I will bring my own laptop', tooltip='I will bring my own lapt
 c.drawString(75, 453, 'I will bring my own laptop')
 c.showPage(); c.save()
 print(sorted(os.listdir(D)))
+
+# agreement-locked.pdf (password BluePeak2026) for scn/pdf-unlock.json — needs: pip install pypdf cryptography
+try:
+    from pypdf import PdfReader, PdfWriter
+    _s = (sys.argv[1] if len(sys.argv) > 1 else '.') + '/samples/'
+    _w = PdfWriter(clone_from=PdfReader(_s + 'agreement.pdf')); _w.encrypt('BluePeak2026', algorithm='AES-256'); _w.write(_s + 'agreement-locked.pdf')
+except ImportError: print('pypdf missing: agreement-locked.pdf skipped')
