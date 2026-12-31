@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-04",
+  "type": "card",
+  "topic": "사진 크기 조절-가로 1920px, 높이는 비워 두기",
+  "slides": [
+    "01.jpg"
+  ],
+  "caption": "A website wants a photo 1920 px wide? Here's the easy way 📐\n\n1️⃣ Open image.315tools.com and choose Resize\n2️⃣ Pick Max size and type 1920 in the width box\n3️⃣ Leave the height blank, so nothing gets stretched\n4️⃣ Press Convert and save\n\nHandy sizes:\n• Full-width website image: 1920 px\n• Blog image: 1200 px\n• Photo for email: 1600 px on the long side\n\nYour photos never leave your device.\n\nLink in bio 👆\n\n#resizeimage #phototips #webdesign #blogging #ecommerce #freetools #315tools ",
+  "status": "ready"
+}
