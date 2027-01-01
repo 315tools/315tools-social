@@ -33,8 +33,9 @@
 | `kit/reels/rec/make_samples.py` | 데모 파일(가상 PDF·사진·로고) 생성 |
 | `kit/reels/rec/make_qr_sample.js` | QR 읽기 편용 `samples/qr-menu.png` 생성 (serve.py 띄운 뒤 `node make_qr_sample.js`) |
 | `kit/reels/rec/font_sheet.js`, `make_font_sheet.py` | 손글씨 시트 편용 `samples/handwriting-sheet.jpg` 생성: 사이트 시트 PDF 를 `sheet_dl/` 로 받고 오픈 폰트(`npm pack @fontsource/patrick-hand`)로 칸을 채운 사진 만들기 |
+| `kit/reels/rec/make_product_samples.py` | 배경 제거·HEIC 편용 `samples/product-mug.jpg`, `IMG_0412~0414.heic` 생성 (`pillow-heif` 필요, make_samples.py 다음에 실행) |
 | `kit/reels/rec/try.js` | 새 도구 미리 실행해 보기: `node try.js <url> steps.json` (단계: `{m:js}` 본문 · `{t:js}` 도구 칸 · `{up:sel,files}` · `{w:ms}` · `{shot:경로,full}` · `{ctl:1}` 보이는 칸 목록) |
-| `kit/reels/scn/*.json` | 검증된 시나리오 77편 (1~11주차) |
+| `kit/reels/scn/*.json` | 검증된 시나리오 84편 (1~12주차) |
 
 ## 만드는 순서
 
@@ -124,6 +125,12 @@
   - (2026-12-25) font 시트: 글자 묶음 `button.pk`, `#pdfBtn`, 사진 `#fileinput`, 인식 결과 "65 of 65 boxes", 시험 입력 `#ptext`, 만들기 `#build`, 완료 `#status` "Saved:". Latin 만 고르면 숫자·느낌표는 기본 글꼴로 나오므로 입력하지 않기
   - (2026-12-25) game 아래에서 올라오는 창의 버튼은 화면 맨 아래라 가려짐 → `mainEval` 로 `#sheet .sheet-box` 의 paddingBottom 을 190px 로(`scn/game-stop.json`). Stop: `#lgo` `#ll` `#lstop`, 결과 문구 `#sheetBody #msg`
 
+  - (2027-01-01) image HEIC: `#tab-heic`, `#process`(글자 "Convert"), 완료 문구 "Done: 3", 묶음 저장은 글자에 ZIP 이 있는 버튼. 배경 제거: `#tab-bgremove`, `#process`(글자 "Remove background"), 완료 "Done: 1"(AI 모델은 사이트 저장소에 있어 녹화 환경에서도 됨)
+  - (2027-01-01) pdf 서명 글자 입력: `button[data-v=type]` `#g-name`, 서명 그림 `#g-stage .sig`(끌기 to fx 0.27, fy 0.728 이면 agreement.pdf 서명 줄 위), 완료 `#sign-msg`
+  - (2027-01-01) calc 복리: `#comp_init` `#comp_monthly` `#comp_rate` `#comp_years`, 결과 `#r_comp div.rbig`(입력하면 바로 바뀜). qr 인쇄 설정: `#d-ecc`(L·M·Q·H) `#d-size`(512~4096) `#dl-svg`
+  - (2027-01-01) game Generala: `#hroll`, 주사위 `#hrow .hdie`(누르면 Kept), 안내 `#sheetBody #msg`. 결과가 매번 달라 남길 주사위는 `mainEval` 로 고름
+  - (2027-01-01) paperwork 는 서류 탭을 바꿔도 입력한 내용(문서 번호 포함)이 그대로 남음. 예시 데이터에는 실제 은행·선사 이름이 있으니 가상 데이터를 prep 에서 직접 넣기(`scn/paperwork-convert.json`)
+
 ## 알려진 사이트 버그 (2026-10-23)
 
 - paperwork 패킹리스트: 포장 수량 입력 중에는 CBM 칸이 맞게(예: 4.32) 나오지만 칸을 벗어나면(change) 0으로 돌아감. 미리보기 합계는 정확. → 영상은 `type{nochange:true}` 로 입력 중 상태를 보여 줌. 사이트가 고쳐지면 nochange 빼도 됨.
@@ -150,7 +157,8 @@
 - **9주차** 12/12~12/18 (새 시나리오 7편): text-clean(토) / game-yut(일) / pdf-compare(월) / image-collage(화) / calc-takehome(수) / paperwork-tax(목) / text-lines(금)
 - **10주차** 12/19~12/25 (새 시나리오 7편): text-replace(토) / game-baucua(일) / pdf-fillform(월) / calc-retire(화) / qr-sign(수) / image-blur(목) / image-wallpaper(금) — 목·금 2편은 12/23 대화에서 v3 양식으로 다시 만들어 교체
 - **11주차** 12/26~1/1 (새 시나리오 7편, 모두 v3): image-gif(토) / game-stop(일) / pdf-unlock(월) / calc-loan-years(화) / qr-screen(수) / paperwork-brand(목) / font-sheet(금)
+- **12주차** 1/2~1/8 (새 시나리오 7편): calc-start-early(토) / game-generala(일) / pdf-sign-type(월) / image-heic(화) / qr-print(수) / paperwork-convert(목) / image-bgremove(금)
 
 ### 아직 안 쓴 기능 (아이디어)
 
-이미지 HEIC→JPG·배경 제거(증명사진은 실제 얼굴 사진 필요 — 보류) / 서류 영수증(버그 고쳐진 뒤 — 2026-12-18 확인 시 아직 소계·세금 줄 없음) / 게임 세계 미니게임의 다른 나라·게임(Mölkky·Antakshari 등) / 폰트 한글
+이미지 증명사진(실제 얼굴 사진 필요 — 보류) / 서류 영수증(버그 고쳐진 뒤 — 2027-01-01 확인 시 아직 소계·세금 줄 없음) / 게임 세계 미니게임의 다른 나라·게임(Mölkky·Antakshari 등) / 폰트 한글
